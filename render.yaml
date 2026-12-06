@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: yt-booster
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: YT_WORKERS
+        value: "32"
+      - key: YT_TIMEOUT
+        value: "18"
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: GUNICORN_THREADS
+        value: "16"
+      - key: YT_PROXIES
+        sync: false

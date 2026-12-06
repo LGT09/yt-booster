@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.log
+logs/
+.pytest_cache/
+config.yaml
+proxies.txt
