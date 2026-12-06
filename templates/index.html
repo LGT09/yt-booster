@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yt-booster</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div class="logo"><i data-lucide="zap"></i></div>
+    <div>
+      <h1>yt-booster</h1>
+      <p class="sub">Auto-proxied views · likes · subscribers</p>
+    </div>
+    <a class="diag" href="/api/selftest" target="_blank"><i data-lucide="activity"></i>Diagnostics</a>
+  </header>
+
+  <section class="card space">
+    <div class="field">
+      <label for="url">Video link</label>
+      <input id="url" type="text" placeholder="https://youtube.com/shorts/..." autocomplete="off">
+      <p id="urlmsg" class="msg"></p>
+    </div>
+
+    <div class="field">
+      <label>Mode</label>
+      <div class="modes">
+        <button data-mode="views" class="mode active"><i data-lucide="eye"></i>Views</button>
+        <button data-mode="likes" class="mode"><i data-lucide="thumbs-up"></i>Likes</button>
+        <button data-mode="subscribers" class="mode"><i data-lucide="bell"></i>Subscribers</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="count">Amount</label>
+      <input id="count" type="number" min="1" value="2500">
+    </div>
+
+    <details class="proxies">
+      <summary>Proxies <span id="proxycount" class="good"></span></summary>
+      <div class="row">
+        <button id="autofetch" class="btn-sm">Auto-fetch &amp; probe</button>
+        <button id="saveProxies" class="btn-sm ghost">Load pasted</button>
+      </div>
+      <p id="proxymsg" class="msg"></p>
+      <textarea id="proxies" rows="4" placeholder="host:port or http://user:pass@host:port — one per line"></textarea>
+    </details>
+
+    <button id="go" class="primary">Boost now</button>
+  </section>
+
+  <section id="panel" class="card panel hidden">
+    <div class="panel-head">
+      <span id="status" class="status">queued</span>
+      <button id="stop" class="btn-sm danger">Stop</button>
+    </div>
+    <div class="bar"><div id="bar"></div></div>
+    <div class="metrics">
+      <div><b id="done">0</b><span>sent</span></div>
+      <div><b id="ok" class="good">0</b><span>ok</span></div>
+      <div><b id="blocked" class="bad">0</b><span>blocked</span></div>
+    </div>
+    <p id="phase" class="msg"></p>
+  </section>
+
+  <section class="card">
+    <h2 class="h2"><i data-lucide="history"></i>Recent jobs</h2>
+    <ul id="recent" class="recent"></ul>
+  </section>
+
+  <footer class="foot">
+    <p>Views update in batches; dedupes per IP. More live proxies = more real movement.
+       Likes/subscribers over HTTP are best-effort.</p>
+  </footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
